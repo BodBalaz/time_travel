@@ -122,19 +122,6 @@
     return `${fmt(p, 3)}% of c`;
   }
 
-  function pctShort(beta) {
-    const p = beta * 100;
-    if (!Number.isFinite(p)) return '—';
-    if (p === 0) return '0% c';
-    if (p < 0.0001) return `${sci(p, 2)}% c`;
-    if (p < 1) return `${fmt(p, 4)}% c`;
-    if (p >= 99.99) {
-      const text = fmt(p, 6);
-      return text === '100' ? '99.999999…% c' : `${text}% c`;
-    }
-    return `${fmt(p, 2)}% c`;
-  }
-
   function formatLength(m) {
     if (!Number.isFinite(m)) return '—';
     if (m >= 0.01) return `${fmt(m, 4)} m`;
@@ -480,7 +467,6 @@
   /* ------------------------------------------------------------------ */
 
   const CHART = { W: 560, H: 300, left: 48, right: 22, top: 24, bottom: 42, betaMax: 0.999, gammaMax: 10 };
-  let chartMap = null;
 
   function buildChart() {
     const { W, H, left, right, top, bottom, betaMax, gammaMax } = CHART;
@@ -490,7 +476,6 @@
     const y1 = top;
     const X = (b) => x0 + (Math.min(Math.max(b, 0), betaMax) / betaMax) * (x1 - x0);
     const Y = (g) => y0 - ((Math.min(Math.max(g, 1), gammaMax) - 1) / (gammaMax - 1)) * (y0 - y1);
-    chartMap = { X, Y, x0, x1, y0, y1 };
 
     let curve = '';
     for (let i = 0; i <= 320; i += 1) {
@@ -541,56 +526,7 @@
       <g>${yLabels}${xLabels}</g>
       <text x="${x0}" y="${y1 - 9}" class="chart-axis-title">Lorentz factor γ</text>
       <text x="${x1}" y="${y0 + 34}" text-anchor="end" class="chart-axis-title">Speed (% of c)</text>
-      <g id="chart-marker" style="display:none">
-        <line class="chart-guide" id="chart-guide-x" x1="0" y1="0" x2="0" y2="0"/>
-        <line class="chart-guide" id="chart-guide-y" x1="0" y1="0" x2="0" y2="0"/>
-        <circle class="chart-marker-ring" id="chart-ring" cx="0" cy="0" r="8"/>
-        <circle class="chart-marker-dot" id="chart-dot" cx="0" cy="0" r="5"/>
-        <text class="chart-marker-label" id="chart-label" x="0" y="0" text-anchor="start">0</text>
-      </g>
     `;
-  }
-
-  function updateChart(speed) {
-    const marker = $('#chart-marker', el.chartSvg);
-    if (!marker || !chartMap) return;
-    if (!speed.ok) {
-      marker.style.display = 'none';
-      return;
-    }
-    const { X, Y, x0, x1, y0, y1 } = chartMap;
-    const actualBeta = speed.vms / C;
-    const beta = Math.min(actualBeta, CHART.betaMax);
-    const actualGamma = 1 / Math.sqrt(1 - actualBeta * actualBeta);
-    const mx = X(beta);
-    const gy = Y(Math.min(actualGamma, CHART.gammaMax));
-    marker.style.display = '';
-
-    const guideX = $('#chart-guide-x', marker);
-    const guideY = $('#chart-guide-y', marker);
-    guideX.setAttribute('x1', mx.toFixed(1));
-    guideX.setAttribute('y1', gy.toFixed(1));
-    guideX.setAttribute('x2', mx.toFixed(1));
-    guideX.setAttribute('y2', y0);
-    guideY.setAttribute('x1', x0);
-    guideY.setAttribute('y1', gy.toFixed(1));
-    guideY.setAttribute('x2', mx.toFixed(1));
-    guideY.setAttribute('y2', gy.toFixed(1));
-
-    const dot = $('#chart-dot', marker);
-    const ring = $('#chart-ring', marker);
-    dot.setAttribute('cx', mx.toFixed(1));
-    dot.setAttribute('cy', gy.toFixed(1));
-    ring.setAttribute('cx', mx.toFixed(1));
-    ring.setAttribute('cy', gy.toFixed(1));
-
-    const label = $('#chart-label', marker);
-    const nearTop = gy < y1 + 34;
-    const anchor = mx > (x0 + x1) / 2 ? 'end' : 'start';
-    label.setAttribute('x', (anchor === 'end' ? mx - 10 : mx + 10).toFixed(1));
-    label.setAttribute('y', (nearTop ? gy + 22 : gy - 12).toFixed(1));
-    label.setAttribute('text-anchor', anchor);
-    label.textContent = `${pctShort(actualBeta)} · γ ${gammaShort(actualGamma)}`;
   }
 
   /* ------------------------------------------------------------------ */
@@ -969,7 +905,6 @@
     updateSlider(speed);
     updatePresets();
     updateClocks(result);
-    updateChart(speed);
     updatePhoton(speed);
     updateJourney(speed);
     syncURL();
