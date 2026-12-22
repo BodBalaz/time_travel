@@ -526,14 +526,6 @@
 
     el.chartSvg.innerHTML = `
       <defs>
-        <linearGradient id="gamma-stroke" x1="0" y1="1" x2="1" y2="0">
-          <stop offset="0" stop-color="#3ee6ff"/>
-          <stop offset="1" stop-color="#a48fff"/>
-        </linearGradient>
-        <linearGradient id="gamma-area" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#3ee6ff" stop-opacity=".22"/>
-          <stop offset="1" stop-color="#3ee6ff" stop-opacity="0"/>
-        </linearGradient>
         <clipPath id="gamma-clip"><rect x="${x0}" y="${y1}" width="${x1 - x0}" height="${y0 - y1}"/></clipPath>
       </defs>
       <g class="chart-grid">${grid}${xLines}</g>
@@ -672,57 +664,11 @@
   }
 
   /* ------------------------------------------------------------------ */
-  /* Starfield and ambient animation                                     */
+  /* Ambient animation                                                   */
   /* ------------------------------------------------------------------ */
 
-  const starCanvas = $('#starfield');
-  const starCtx = starCanvas && starCanvas.getContext ? starCanvas.getContext('2d') : null;
-  let stars = [];
-  let starWidth = 0;
-  let starHeight = 0;
   let ambientRaf = 0;
   let lastFrame = 0;
-
-  function resizeStarfield() {
-    if (!starCtx) return;
-    const dpr = Math.min(2, window.devicePixelRatio || 1);
-    starWidth = window.innerWidth;
-    starHeight = window.innerHeight;
-    starCanvas.width = Math.round(starWidth * dpr);
-    starCanvas.height = Math.round(starHeight * dpr);
-    starCanvas.style.width = `${starWidth}px`;
-    starCanvas.style.height = `${starHeight}px`;
-    starCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const count = Math.round(Math.min(200, (starWidth * starHeight) / 9000));
-    stars = Array.from({ length: count }, () => ({
-      x: Math.random() * starWidth,
-      y: Math.random() * starHeight,
-      r: Math.random() * 1.3 + 0.25,
-      alpha: Math.random() * 0.45 + 0.12,
-      speed: Math.random() * 0.55 + 0.06,
-      phase: Math.random() * Math.PI * 2
-    }));
-    drawStars(0, true);
-  }
-
-  function drawStars(dt, still = false) {
-    if (!starCtx) return;
-    starCtx.clearRect(0, 0, starWidth, starHeight);
-    for (const star of stars) {
-      if (!still) {
-        star.x += star.speed * dt * 5;
-        star.phase += star.speed * dt * 1.1;
-        if (star.x > starWidth + 2) star.x = -2;
-      }
-      const twinkle = still ? 0.85 : 0.7 + 0.3 * Math.sin(star.phase);
-      starCtx.globalAlpha = Math.max(0, star.alpha * twinkle);
-      starCtx.fillStyle = star.r > 1.1 ? '#cfeaff' : '#e9eeff';
-      starCtx.beginPath();
-      starCtx.arc(star.x, star.y, star.r, 0, Math.PI * 2);
-      starCtx.fill();
-    }
-    starCtx.globalAlpha = 1;
-  }
 
   function ambientFrame(now) {
     if (!lastFrame) lastFrame = now;
@@ -730,7 +676,6 @@
     lastFrame = now;
     photonPhase = (photonPhase + dt * 0.42) % 1;
     drawPhoton();
-    drawStars(dt);
     ambientRaf = requestAnimationFrame(ambientFrame);
   }
 
@@ -738,12 +683,64 @@
     if (reduceMotion) {
       photonPhase = 0.18;
       drawPhoton();
-      drawStars(0, true);
       return;
     }
     if (ambientRaf) return;
     lastFrame = 0;
     ambientRaf = requestAnimationFrame(ambientFrame);
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Theme switch                                                        */
+  /* ------------------------------------------------------------------ */
+
+  const THEME_KEY = 'tdl-theme';
+  const THEME_COLORS = { light: '#ffffff', dark: '#111318' };
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  const themeSwitch = $('#theme-switch');
+  const schemeQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
+
+  function storedTheme() {
+    try {
+      const value = localStorage.getItem(THEME_KEY);
+      return value === 'light' || value === 'dark' ? value : null;
+    } catch (error) {
+      return null;
+    }
+  }
+
+  function applyTheme(theme, persist = false) {
+    const next = theme === 'light' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    if (themeMeta) themeMeta.setAttribute('content', THEME_COLORS[next]);
+    if (themeSwitch) {
+      themeSwitch.setAttribute('aria-checked', next === 'dark' ? 'true' : 'false');
+      themeSwitch.title = next === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
+    }
+    if (persist) {
+      try {
+        localStorage.setItem(THEME_KEY, next);
+      } catch (error) {
+        /* Private mode or file:// may block storage; the switch still works. */
+      }
+    }
+  }
+
+  if (themeSwitch) {
+    themeSwitch.addEventListener('click', () => {
+      applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark', true);
+    });
+  }
+
+  if (schemeQuery) {
+    const onSchemeChange = (event) => {
+      if (!storedTheme()) applyTheme(event.matches ? 'light' : 'dark');
+    };
+    if (typeof schemeQuery.addEventListener === 'function') {
+      schemeQuery.addEventListener('change', onSchemeChange);
+    } else if (typeof schemeQuery.addListener === 'function') {
+      schemeQuery.addListener(onSchemeChange);
+    }
   }
 
   /* ------------------------------------------------------------------ */
@@ -1123,8 +1120,6 @@
     updateAll();
   });
 
-  window.addEventListener('resize', resizeStarfield);
-
   if (motionQuery) {
     const onMotionChange = (event) => {
       reduceMotion = event.matches;
@@ -1133,7 +1128,6 @@
         ambientRaf = 0;
         photonPhase = 0.18;
         drawPhoton();
-        drawStars(0, true);
       } else {
         startAmbient();
       }
@@ -1146,11 +1140,11 @@
   }
 
   function init() {
+    applyTheme(document.documentElement.dataset.theme === 'light' ? 'light' : 'dark');
     buildClockTicks('ticks-earth');
     buildClockTicks('ticks-ship');
     buildChart();
     writeInputs();
-    resizeStarfield();
     try {
       journeyLength = el.journeyPath.getTotalLength();
     } catch (error) {

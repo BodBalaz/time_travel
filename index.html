@@ -5,7 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Time Dilation Lab - Special Relativity Calculator</title>
   <meta name="description" content="See Einstein's time dilation at work. Enter a speed and a duration to get the Lorentz factor, the time measured on Earth, length contraction and the age gap - with live clocks, charts and a journey planner.">
-  <meta name="theme-color" content="#050816">
+  <meta name="theme-color" content="#ffffff">
+  <script>
+    (function () {
+      var theme = 'dark';
+      try {
+        var saved = localStorage.getItem('tdl-theme');
+        if (saved === 'light' || saved === 'dark') theme = saved;
+        else if (window.matchMedia) theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      } catch (error) { /* default to dark */ }
+      document.documentElement.dataset.theme = theme;
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', theme === 'light' ? '#ffffff' : '#111318');
+    })();
+  </script>
   <meta property="og:type" content="website">
   <meta property="og:title" content="Time Dilation Lab - Special Relativity Calculator">
   <meta property="og:description" content="Enter a speed and a duration to see how much time slows down for a traveler, illustrated with live clocks, a light clock, a Lorentz-factor chart and a journey planner.">
@@ -59,7 +72,6 @@
 </head>
 <body id="top">
   <a class="skip-link" href="#calculator">Skip to the calculator</a>
-  <canvas id="starfield" aria-hidden="true"></canvas>
   <div class="page">
     <header class="topbar">
       <a class="brand" href="#top" aria-label="Time Dilation Lab, back to top">
@@ -70,12 +82,24 @@
         </svg>
         <span>Time Dilation <em>Lab</em></span>
       </a>
-      <nav class="topnav" aria-label="Page sections">
-        <a href="#calculator">Calculator</a>
-        <a href="#visuals">Visuals</a>
-        <a href="#journey">Journey</a>
-        <a href="#learn">Learn</a>
-      </nav>
+      <div class="topbar-tools">
+        <nav class="topnav" aria-label="Page sections">
+          <a href="#calculator">Calculator</a>
+          <a href="#visuals">Visuals</a>
+          <a href="#journey">Journey</a>
+          <a href="#learn">Learn</a>
+        </nav>
+        <button type="button" class="theme-switch" id="theme-switch" role="switch" aria-checked="false" aria-label="Dark theme" title="Switch to dark theme">
+          <span class="theme-switch-thumb" aria-hidden="true"></span>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+      </div>
     </header>
 
     <main>
@@ -83,15 +107,6 @@
         <p class="eyebrow">Special relativity, made visible</p>
         <h1 id="hero-title">Time dilation <span class="grad">calculator</span></h1>
         <p class="lead">Pick a speed and a duration. Watch the traveler’s clock slow down, see how much younger they return, and find out how long the trip would take to the stars.</p>
-        <ul class="trust" aria-label="Highlights">
-          <li>Accurate even at walking speeds</li>
-          <li>Runs entirely in your browser</li>
-          <li>Nothing is sent anywhere</li>
-        </ul>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#calculator">Open the calculator</a>
-          <a class="btn btn-ghost" href="#visuals">See how it works</a>
-        </div>
       </section>
 
       <noscript>
@@ -400,17 +415,7 @@
               <h3>A real experiment: muons</h3>
               <figure class="diagram">
                 <svg viewBox="0 0 520 280" role="img" aria-label="Diagram of cosmic-ray muons crossing the atmosphere. Without relativity a muon decays after about 660 metres; at 99.5% of the speed of light its lifetime stretches and it reaches a ground detector.">
-                  <defs>
-                    <linearGradient id="sky-grad" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0" stop-color="#0a1734"/>
-                      <stop offset="1" stop-color="#0e2b4a"/>
-                    </linearGradient>
-                    <linearGradient id="ground-grad" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0" stop-color="#12263d"/>
-                      <stop offset="1" stop-color="#091522"/>
-                    </linearGradient>
-                  </defs>
-                  <rect x="0" y="0" width="520" height="280" rx="14" fill="url(#sky-grad)"/>
+                  <rect class="muon-sky" x="0" y="0" width="520" height="280" rx="14"/>
                   <g class="alt-lines">
                     <line x1="0" y1="52" x2="520" y2="52"/>
                     <line x1="0" y1="112" x2="520" y2="112"/>
@@ -421,7 +426,7 @@
                     <text x="14" y="105">10 km</text>
                     <text x="14" y="173">5 km</text>
                   </g>
-                  <path d="M0 235 L70 214 L120 228 L180 205 L250 226 L320 202 L390 222 L450 208 L520 226 L520 280 L0 280 Z" fill="url(#ground-grad)"/>
+                  <path class="muon-ground" d="M0 235 L70 214 L120 228 L180 205 L250 226 L320 202 L390 222 L450 208 L520 226 L520 280 L0 280 Z"/>
                   <line class="cosmic-ray" x1="118" y1="8" x2="152" y2="48"/>
                   <text class="diagram-label" x="160" y="24">cosmic ray</text>
                   <path class="muon-decay" d="M152 50 C 168 62, 174 76, 182 90"/>
@@ -450,16 +455,11 @@
                 <svg viewBox="0 0 520 280" role="img" aria-label="Schematic of Earth with the ISS in low orbit and a GPS satellite in high orbit, labelled with their speeds and clock corrections.">
                   <defs>
                     <radialGradient id="earth-grad" cx="35%" cy="30%" r="75%">
-                      <stop offset="0" stop-color="#38e8ff"/>
+                      <stop offset="0" stop-color="#4aa3e8"/>
                       <stop offset="55%" stop-color="#1b78c9"/>
                       <stop offset="1" stop-color="#0b2c63"/>
                     </radialGradient>
-                    <radialGradient id="earth-glow-grad" cx="50%" cy="50%" r="50%">
-                      <stop offset="0" stop-color="#38e8ff" stop-opacity=".28"/>
-                      <stop offset="1" stop-color="#38e8ff" stop-opacity="0"/>
-                    </radialGradient>
                   </defs>
-                  <circle cx="130" cy="232" r="150" fill="url(#earth-glow-grad)"/>
                   <circle class="orbit" cx="130" cy="232" r="105"/>
                   <circle class="orbit orbit-high" cx="130" cy="232" r="190"/>
                   <g class="earth" clip-path="url(#earth-clip)">

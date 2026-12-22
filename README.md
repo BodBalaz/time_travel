@@ -10,7 +10,8 @@ An interactive, dependency-free special-relativity calculator. Pick a speed and 
 - **Visual explanations** — animated light clock, γ vs speed chart with a marker for the current speed, muon-lifetime diagram, ISS and GPS orbit diagram.
 - **Journey planner** — travel to the Moon, Mars, Proxima Centauri, Sirius, the galactic centre or a custom distance in light-years, and compare Earth-frame and ship-frame trip times.
 - **Shareable state** — the current inputs are kept in the URL query string (`v`, `uv`, `t`, `ut`, `mode`), so copying the link restores the calculation. Section anchors (`#journey`, `#learn`, etc.) keep working.
-- **Accessible and respectful of motion** — labeled controls, `aria-live` results, keyboard support and `prefers-reduced-motion` support.
+- **Light and dark themes** - a switch in the header toggles between a plain light theme and a dark theme. The choice is saved in `localStorage`; on first visit the site follows the system colour scheme.
+- **Accessible and respectful of motion** - labeled controls, `aria-live` results, keyboard support, an accessible theme switch and `prefers-reduced-motion` support.
 
 ## Running
 
@@ -33,7 +34,7 @@ The calculator uses full double precision, with the stable identity γ − 1 = �
 ## Files
 
 - `index.html` — page structure and copy
-- `assets/styles.css` — dark theme, layout and diagram styling
+- `assets/styles.css` - light/dark theme tokens, layout and diagram styling
 - `assets/app.js` — calculations, URL state, animations and event wiring
 
 ## Licence
