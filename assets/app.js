@@ -25,16 +25,7 @@
     y: { k: YEAR }
   };
 
-  const DEFAULTS = { v: '80', uv: 'c', t: '10', ut: 'y', mode: 'ship', dest: 'proxima', custom: '10' };
-
-  const DESTINATIONS = {
-    moon: { name: 'The Moon', m: 3.844e8 },
-    mars: { name: 'Mars', m: 5.46e10 },
-    proxima: { name: 'Proxima Centauri', m: 4.246 * LY },
-    sirius: { name: 'Sirius', m: 8.6 * LY },
-    galactic: { name: 'Galactic centre', m: 26000 * LY },
-    custom: { name: 'Custom destination', m: null }
-  };
+  const DEFAULTS = { v: '80', uv: 'c', t: '10', ut: 'y', mode: 'ship' };
 
   const PRESETS = {
     trip: { v: '80', uv: 'c', t: '10', ut: 'y', mode: 'ship' },
@@ -57,7 +48,7 @@
   }
 
   function sci(x, decimals = 3) {
-    if (!Number.isFinite(x)) return '—';
+    if (!Number.isFinite(x)) return '-';
     if (x === 0) return '0';
     const sign = x < 0 ? '−' : '';
     const abs = Math.abs(x);
@@ -74,7 +65,7 @@
   }
 
   function fmt(x, decimals = 3) {
-    if (!Number.isFinite(x)) return '—';
+    if (!Number.isFinite(x)) return '-';
     if (x === 0) return '0';
     const abs = Math.abs(x);
     if (abs >= 1e12 || abs < 1e-6) return sci(x, decimals);
@@ -88,7 +79,7 @@
 
   function duree(seconds) {
     const a = Math.abs(seconds);
-    if (!Number.isFinite(a)) return '—';
+    if (!Number.isFinite(a)) return '-';
     if (a === 0) return '0 s';
     if (a < 1e-6) return `${fmt(a * 1e9, 3)} ns`;
     if (a < 1e-3) return `${fmt(a * 1e6, 3)} µs`;
@@ -101,7 +92,7 @@
   }
 
   function formatDistance(m) {
-    if (!Number.isFinite(m)) return '—';
+    if (!Number.isFinite(m)) return '-';
     if (m === 0) return '0 m';
     const km = m / 1000;
     if (km < 1) return `${fmt(m, 3)} m`;
@@ -115,7 +106,7 @@
 
   function pctC(beta) {
     const p = beta * 100;
-    if (!Number.isFinite(p)) return '—';
+    if (!Number.isFinite(p)) return '-';
     if (p === 0) return '0% of c';
     if (p < 0.001) return `${sci(p, 2)}% of c`;
     if (p < 1) return `${fmt(p, 4)}% of c`;
@@ -123,7 +114,7 @@
   }
 
   function formatLength(m) {
-    if (!Number.isFinite(m)) return '—';
+    if (!Number.isFinite(m)) return '-';
     if (m >= 0.01) return `${fmt(m, 4)} m`;
     if (m >= 1e-6) return `${fmt(m * 1000, 3)} mm`;
     return `${fmt(m * 1e6, 3)} µm`;
@@ -159,13 +150,6 @@
     if (g < 100) return fmt(g, 3);
     if (g < 1e6) return fmt(g, 1);
     return sci(g, 2);
-  }
-
-  function speedText(num, unit) {
-    const n = fmt(num, 3);
-    if (unit === 'c') return `${n}% of c`;
-    if (unit === 'kms') return `${n} km/s`;
-    return `${n} km/h`;
   }
 
   /* ------------------------------------------------------------------ */
@@ -236,19 +220,6 @@
     movingPhoton: $('#moving-photon'),
     restHalo: $('#rest-halo'),
     restPhoton: $('#rest-photon'),
-    destination: $('#destination'),
-    customField: $('#custom-distance-field'),
-    customInput: $('#custom-distance'),
-    customError: $('#custom-distance-error'),
-    flyBtn: $('#fly-btn'),
-    journeyDistance: $('#journey-distance'),
-    journeyEarth: $('#journey-earth'),
-    journeyShip: $('#journey-ship'),
-    journeyGap: $('#journey-gap'),
-    journeySummary: $('#journey-summary'),
-    destSceneLabel: $('#dest-scene-label'),
-    journeyPath: $('#journey-path'),
-    rocket: $('#rocket'),
     toast: $('#toast')
   };
 
@@ -307,13 +278,13 @@
 
   function waitingState() {
     el.resultLabel.textContent = 'Result';
-    el.resultValue.textContent = '—';
+    el.resultValue.textContent = '-';
     el.resultPhrase.textContent = 'Enter a valid speed and duration to see the time dilation.';
-    [el.figGamma, el.figDiff, el.figLength, el.figDistance].forEach((node) => { node.textContent = '—'; });
+    [el.figGamma, el.figDiff, el.figLength, el.figDistance].forEach((node) => { node.textContent = '-'; });
     el.barEarth.style.width = '0%';
     el.barShip.style.width = '0%';
-    el.barEarthVal.textContent = '—';
-    el.barShipVal.textContent = '—';
+    el.barEarthVal.textContent = '-';
+    el.barShipVal.textContent = '-';
     el.calcRows.innerHTML = '';
     el.shareBtn.disabled = true;
   }
@@ -334,7 +305,7 @@
     el.resultValue.textContent = duree(state.mode === 'ship' ? res.tEarth : res.t0);
 
     if (res.g1 === 0) {
-      el.resultPhrase.textContent = 'At rest, both clocks tick at the same rate — no time is lost.';
+      el.resultPhrase.textContent = 'At rest, both clocks tick at the same rate - no time is lost.';
     } else if (res.g1 < 1e-15) {
       el.resultPhrase.textContent = 'At this speed the difference is far too small to calculate; both clocks effectively agree.';
     } else {
@@ -443,9 +414,9 @@
   function updateClocks(res) {
     resetTrip();
     if (!res || !res.ok) {
-      el.clockEarthVal.textContent = '—';
-      el.clockShipVal.textContent = '—';
-      el.clockShipRate.textContent = '—';
+      el.clockEarthVal.textContent = '-';
+      el.clockShipVal.textContent = '-';
+      el.clockShipRate.textContent = '-';
       el.clocksNote.textContent = 'Each clock runs for the same journey, but at a different rate.';
       return;
     }
@@ -456,9 +427,9 @@
     if (res.g1 === 0) {
       el.clocksNote.textContent = 'At rest, both clocks run at the same rate.';
     } else if (res.g1 < 1e-9) {
-      el.clocksNote.textContent = 'The two clocks differ by less than one part in a billion — too little to see, but real.';
+      el.clocksNote.textContent = 'The two clocks differ by less than one part in a billion - too little to see, but real.';
     } else {
-      el.clocksNote.textContent = `The ship’s clock runs at ${fmt(1 / res.g, 4)}× the Earth clock’s rate. The animation compresses the whole trip into a few seconds.`;
+      el.clocksNote.textContent = `The ship’s clock runs at ${fmt(1 / res.g, 4)}× the Earth clock’s rate.`;
     }
   }
 
@@ -537,12 +508,17 @@
   let photonGeometry = { startX: PHOTON.cx, endX: PHOTON.cx, top: PHOTON.top, bottom: PHOTON.bottom };
   let photonPhase = 0;
 
+  const PHOTON_MIN_BETA = 0.4;
+
   function updatePhoton(speed) {
     let beta = 0;
     if (speed.ok) beta = Math.min(speed.vms / C, 0.999999999999);
     const root = Math.sqrt(1 - beta * beta);
     const gamma = 1 / root;
-    const amplitude = (PHOTON.length * beta) / root;
+    /* Keep the clock visibly moving sideways at everyday speeds. */
+    const shownBeta = beta > 0 ? Math.max(beta, PHOTON_MIN_BETA) : 0;
+    const shownRoot = Math.sqrt(1 - shownBeta * shownBeta);
+    const amplitude = (PHOTON.length * shownBeta) / shownRoot;
     const scale = amplitude > 0 ? Math.min(1, PHOTON.maxWidth / 2 / amplitude) : 1;
     const halfWidth = amplitude * scale;
     const length = PHOTON.length * scale;
@@ -561,8 +537,8 @@
       el.photonGamma.textContent = gammaShort(gamma);
       el.photonPathLabel.textContent = `· path = ${gammaShort(gamma)} × 2L`;
     } else {
-      el.photonBeta.textContent = '—';
-      el.photonGamma.textContent = '—';
+      el.photonBeta.textContent = '-';
+      el.photonGamma.textContent = '-';
       el.photonPathLabel.textContent = '· path = γ × 2L';
     }
   }
@@ -680,152 +656,6 @@
   }
 
   /* ------------------------------------------------------------------ */
-  /* Journey planner                                                     */
-  /* ------------------------------------------------------------------ */
-
-  const JOURNEY_MS = 5200;
-  let journeyLength = 0;
-  let journeyRaf = 0;
-  let journeyData = null;
-
-  function setRocketAt(p) {
-    if (!el.journeyPath || !el.rocket) return;
-    if (!journeyLength) {
-      try {
-        journeyLength = el.journeyPath.getTotalLength();
-      } catch (error) {
-        journeyLength = 0;
-      }
-    }
-    if (!journeyLength) return;
-    const at = Math.max(0, Math.min(1, p)) * journeyLength;
-    const point = el.journeyPath.getPointAtLength(at);
-    const ahead = el.journeyPath.getPointAtLength(Math.min(journeyLength, at + 2));
-    const behind = el.journeyPath.getPointAtLength(Math.max(0, at - 2));
-    const angle = (Math.atan2(ahead.y - behind.y, ahead.x - behind.x) * 180) / Math.PI;
-    el.rocket.setAttribute('transform', `translate(${point.x.toFixed(2)} ${point.y.toFixed(2)}) rotate(${angle.toFixed(2)})`);
-  }
-
-  function updateJourneyFrame(p, data) {
-    el.journeyEarth.textContent = duree(data.tE * p);
-    el.journeyShip.textContent = duree(data.t0 * p);
-    el.journeyGap.textContent = duree(data.gap * p);
-  }
-
-  function finishJourney(data) {
-    setRocketAt(1);
-    updateJourneyFrame(1, data);
-    el.flyBtn.disabled = false;
-    el.flyBtn.textContent = 'Fly again';
-  }
-
-  function startJourney() {
-    if (!journeyData) return;
-    if (journeyRaf) cancelAnimationFrame(journeyRaf);
-    el.flyBtn.disabled = true;
-    el.flyBtn.textContent = 'Flying…';
-    if (reduceMotion) {
-      finishJourney(journeyData);
-      return;
-    }
-    const data = journeyData;
-    const started = performance.now();
-    const step = (now) => {
-      const p = Math.min(1, (now - started) / JOURNEY_MS);
-      setRocketAt(p);
-      updateJourneyFrame(p, data);
-      if (p < 1) {
-        journeyRaf = requestAnimationFrame(step);
-      } else {
-        journeyRaf = 0;
-        finishJourney(data);
-      }
-    };
-    journeyRaf = requestAnimationFrame(step);
-  }
-
-  function updateJourney(speed) {
-    if (journeyRaf) cancelAnimationFrame(journeyRaf);
-    journeyRaf = 0;
-    journeyData = null;
-    el.flyBtn.disabled = true;
-    el.flyBtn.textContent = 'Fly it';
-    setRocketAt(0);
-
-    el.customField.hidden = state.dest !== 'custom';
-    const destination = DESTINATIONS[state.dest] || DESTINATIONS.proxima;
-    el.destSceneLabel.textContent = destination.name;
-
-    let customMessage = '';
-    let distance = destination.m;
-    if (state.dest === 'custom') {
-      if (state.custom.trim() === '') {
-        customMessage = 'Enter a distance.';
-      } else {
-        const lightYears = parseNumber(state.custom);
-        if (!Number.isFinite(lightYears)) customMessage = 'Enter a number for the distance.';
-        else if (lightYears <= 0) customMessage = 'Distance must be greater than zero.';
-        else distance = lightYears * LY;
-      }
-    }
-    setError(el.customError, customMessage);
-    el.journeyDistance.textContent = Number.isFinite(distance) ? formatDistance(distance) : '—';
-
-    if (!speed.ok) {
-      el.journeyEarth.textContent = '—';
-      el.journeyShip.textContent = '—';
-      el.journeyGap.textContent = '—';
-      el.journeySummary.textContent = 'Fix the speed above to plan a trip.';
-      return;
-    }
-
-    if (state.dest === 'custom' && customMessage) {
-      el.journeyEarth.textContent = '—';
-      el.journeyShip.textContent = '—';
-      el.journeyGap.textContent = '—';
-      el.journeySummary.textContent = 'Enter a valid distance to plan this trip.';
-      return;
-    }
-
-    if (speed.vms === 0) {
-      el.journeyEarth.textContent = '—';
-      el.journeyShip.textContent = '—';
-      el.journeyGap.textContent = '—';
-      el.journeySummary.textContent = 'Set a speed above zero to travel anywhere.';
-      return;
-    }
-
-    const g1 = gammaMinusOne(speed.vms / C);
-    const g = 1 + g1;
-    const tEarth = distance / speed.vms;
-    const tShip = tEarth / g;
-    const gap = tEarth * (g1 / g);
-
-    if (![tEarth, tShip, gap].every(Number.isFinite)) {
-      el.journeyEarth.textContent = '—';
-      el.journeyShip.textContent = '—';
-      el.journeyGap.textContent = '—';
-      el.journeySummary.textContent = 'That trip is too long to compute at this speed.';
-      return;
-    }
-
-    el.journeyEarth.textContent = duree(tEarth);
-    el.journeyShip.textContent = duree(tShip);
-    el.journeyGap.textContent = duree(gap);
-
-    const gapPhrase = gap < 1e-15
-      ? 'essentially the same age'
-      : `<strong>${duree(gap)}</strong> older`;
-    el.journeySummary.innerHTML =
-      `At ${speedText(speed.num, state.uv)}, the trip to ${destination.name} takes ` +
-      `<strong>${duree(tEarth)}</strong> on Earth and <strong>${duree(tShip)}</strong> on board. ` +
-      `The twin who stayed home is ${gapPhrase}.`;
-
-    journeyData = { tE: tEarth, t0: tShip, gap, distance };
-    el.flyBtn.disabled = false;
-  }
-
-  /* ------------------------------------------------------------------ */
   /* URL state, slider, presets and rendering orchestration              */
   /* ------------------------------------------------------------------ */
 
@@ -890,8 +720,6 @@
     el.timeInput.value = state.t;
     el.timeUnit.value = state.ut;
     el.modeInputs.forEach((input) => { input.checked = input.value === state.mode; });
-    el.destination.value = state.dest;
-    el.customInput.value = state.custom;
   }
 
   function updateAll() {
@@ -906,7 +734,6 @@
     updatePresets();
     updateClocks(result);
     updatePhoton(speed);
-    updateJourney(speed);
     syncURL();
   }
 
@@ -974,12 +801,12 @@
     url.hash = '';
     try {
       await navigator.clipboard.writeText(url.href);
-      showToast('Link copied — it restores this calculation.');
+      showToast('Link copied.');
     } catch (error) {
       if (fallbackCopy(url.href)) {
-        showToast('Link copied — it restores this calculation.');
+        showToast('Link copied.');
       } else {
-        showToast('Copy failed — the link is in the address bar.');
+        showToast('Could not copy the link.');
       }
     }
   }
@@ -1030,7 +857,6 @@
 
   el.shareBtn.addEventListener('click', copyLink);
   el.playBtn.addEventListener('click', startTrip);
-  el.flyBtn.addEventListener('click', startJourney);
 
   el.resetBtn.addEventListener('click', () => {
     Object.assign(state, {
@@ -1043,16 +869,6 @@
     writeInputs();
     updateAll();
     showToast('Calculator reset.');
-  });
-
-  el.destination.addEventListener('change', () => {
-    state.dest = el.destination.value;
-    updateAll();
-  });
-
-  el.customInput.addEventListener('input', () => {
-    state.custom = el.customInput.value;
-    updateAll();
   });
 
   if (motionQuery) {
@@ -1080,13 +896,7 @@
     buildClockTicks('ticks-ship');
     buildChart();
     writeInputs();
-    try {
-      journeyLength = el.journeyPath.getTotalLength();
-    } catch (error) {
-      journeyLength = 0;
-    }
     updateAll();
-    setRocketAt(0);
     startAmbient();
   }
 

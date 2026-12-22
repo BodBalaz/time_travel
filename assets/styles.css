@@ -17,8 +17,6 @@
   --on-accent: #ffffff;
   --green: #15803d;
   --red: #b91c1c;
-  --diagram-bg: #f3f5f8;
-  --diagram-ground: #e4e8ee;
   --radius: 12px;
   --radius-sm: 8px;
   --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -42,8 +40,6 @@
   --on-accent: #0c1220;
   --green: #4ade80;
   --red: #f87171;
-  --diagram-bg: #151922;
-  --diagram-ground: #0f131a;
 }
 
 * { box-sizing: border-box; }
@@ -268,16 +264,6 @@ svg { display: block; max-width: 100%; }
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-}
-
-.noscript {
-  margin: 0 0 24px;
-  padding: 14px 18px;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius-sm);
-  background: var(--panel-soft);
-  color: var(--muted);
-  font-size: 0.88rem;
 }
 
 /* ---------- Workbench ---------- */
@@ -583,7 +569,7 @@ input[type="range"]:focus-visible { outline-offset: 6px; }
 .res-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 18px; }
 
 /* ---------- Section scaffolding ---------- */
-.visuals, .journey, .learn, .faq, .sources {
+.visuals, .learn, .faq, .sources {
   margin-top: clamp(52px, 8vw, 84px);
   scroll-margin-top: 24px;
 }
@@ -726,58 +712,6 @@ input[type="range"]:focus-visible { outline-offset: 6px; }
 .photon-halo { fill: var(--accent); fill-opacity: 0.2; }
 .photon-dot { fill: var(--accent); }
 
-/* ---------- Journey ---------- */
-.journey-card { margin-top: 22px; padding: clamp(18px, 2.6vw, 28px); }
-
-.journey-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 14px; }
-.journey-controls .field { flex: 1 1 250px; }
-.journey-controls .btn { flex: 0 0 auto; }
-
-.journey-scene {
-  position: relative;
-  margin-top: 22px;
-  padding: 4px 10px 0;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-sm);
-  background: var(--panel-soft);
-  overflow: hidden;
-}
-.journey-scene svg { width: 100%; height: auto; }
-.scene-stars circle { fill: var(--dim); opacity: 0.5; }
-.journey-route { fill: none; stroke: var(--line-strong); stroke-width: 1.5; stroke-dasharray: 3 8; }
-.earth-glow { fill: var(--accent-soft); }
-.earth-ball { fill: #2f7fd4; stroke: var(--accent); stroke-width: 1.5; }
-.earth-land { fill: #34d399; opacity: 0.7; }
-.dest-glow { fill: var(--accent-2-soft); }
-.dest-spark { fill: var(--accent-2); }
-.rocket-body { fill: var(--text); }
-.rocket-window { fill: var(--bg); }
-.rocket-flame { fill: var(--accent-2); }
-.scene-labels {
-  display: flex;
-  justify-content: space-between;
-  padding: 0 10px 9px;
-  margin-top: -6px;
-  color: var(--dim);
-  font-size: 0.74rem;
-}
-
-.journey-results { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 18px; }
-.jfigure {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-  padding: 10px 12px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-sm);
-  background: var(--panel-soft);
-}
-.jfigure span { color: var(--dim); font-size: 0.76rem; font-weight: 500; }
-.jfigure strong { font-size: 0.94rem; font-variant-numeric: tabular-nums; line-height: 1.35; overflow-wrap: anywhere; }
-.journey-summary { margin: 16px 0 0; color: var(--muted); font-size: 0.88rem; line-height: 1.6; }
-.journey-summary strong { color: var(--text); font-weight: 600; }
-
 /* ---------- Learn ---------- */
 .article { margin-top: 22px; padding: clamp(18px, 2.8vw, 30px); }
 
@@ -791,7 +725,7 @@ input[type="range"]:focus-visible { outline-offset: 6px; }
 .concept h3 { margin: 0 0 6px; font-size: 0.95rem; }
 .concept p { margin: 0; color: var(--muted); font-size: 0.84rem; line-height: 1.6; }
 
-.explain-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px; }
+.explain-grid { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 20px; }
 .explain-block {
   min-width: 0;
   padding: clamp(14px, 2vw, 20px);
@@ -811,30 +745,8 @@ input[type="range"]:focus-visible { outline-offset: 6px; }
 .diagram svg { width: 100%; height: auto; }
 .diagram figcaption { padding: 8px 12px 10px; border-top: 1px solid var(--line); color: var(--dim); font-size: 0.74rem; line-height: 1.5; }
 
-.muon-sky { fill: var(--diagram-bg); }
-.muon-ground { fill: var(--diagram-ground); }
-.alt-lines line { stroke: var(--line-strong); stroke-dasharray: 4 6; }
-.alt-labels text { fill: var(--dim); font-family: var(--font); font-size: 10px; }
-.cosmic-ray { stroke: var(--accent-2); stroke-width: 1.6; stroke-dasharray: 4 4; }
 .diagram-label { fill: var(--muted); font-family: var(--font); font-size: 11px; }
-.diagram-label.warn { fill: var(--red); }
-.diagram-label.ok { fill: var(--accent); }
 .diagram-sub { fill: var(--dim); font-family: var(--font); font-size: 10.5px; }
-.diagram-note { fill: var(--dim); opacity: 0.8; font-family: var(--font); font-size: 9px; }
-.muon-decay { fill: none; stroke: var(--red); stroke-width: 1.8; stroke-dasharray: 4 5; }
-.decay-x line { stroke: var(--red); stroke-width: 2; }
-.muon-survive {
-  fill: none;
-  stroke: var(--accent);
-  stroke-width: 2.4;
-  stroke-dasharray: 7 6;
-  animation: muonDash 2.4s linear infinite;
-}
-@keyframes muonDash { to { stroke-dashoffset: -26; } }
-.muon-glow { fill: var(--accent-soft); }
-.muon-dot { fill: var(--accent); }
-.detector { fill: var(--accent-soft); stroke: var(--accent); }
-.detector-label { fill: var(--text); font-family: var(--font); font-size: 9px; font-weight: 600; }
 .orbit { fill: none; stroke: var(--line-strong); stroke-dasharray: 5 7; }
 .orbit-high { stroke: var(--accent-2); opacity: 0.6; }
 .sat-dot { stroke: var(--surface); stroke-width: 1.5; }
@@ -845,7 +757,7 @@ input[type="range"]:focus-visible { outline-offset: 6px; }
 .twin-callout {
   margin-top: 20px;
   padding: 16px 20px;
-  border-left: 3px solid var(--accent-2);
+  border-left: 3px solid var(--accent);
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
   background: var(--panel-soft);
 }
@@ -938,8 +850,6 @@ input[type="range"]:focus-visible { outline-offset: 6px; }
   .two-col { grid-template-columns: 1fr; }
   .photon-card { gap: 16px; }
   .concepts { grid-template-columns: 1fr; }
-  .explain-grid { grid-template-columns: 1fr; }
-  .journey-results { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 620px) {
@@ -961,8 +871,6 @@ input[type="range"]:focus-visible { outline-offset: 6px; }
   .clock-card { padding: 12px 6px 11px; }
   .clock-face { width: min(100%, 100px); }
   .clock-meta strong { font-size: 0.82rem; }
-  .journey-controls .field { flex-basis: 100%; }
-  .journey-controls .btn { width: 100%; }
   .article { padding: 18px 16px; }
   .explain-block { padding: 14px; }
   .faq-list summary { padding: 12px 14px; font-size: 0.86rem; }
@@ -979,14 +887,10 @@ input[type="range"]:focus-visible { outline-offset: 6px; }
   .brand span { font-size: 0.9rem; }
   .topnav a:first-child { display: none; }
   .clock-grid { gap: 8px; }
-  .journey-results { grid-template-columns: 1fr 1fr; }
-  .jfigure { padding: 9px 10px; }
-  .jfigure strong { font-size: 0.85rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .muon-survive { animation: none; }
   .bar-fill,
   .theme-switch-thumb,
   .toast { transition: none; }

@@ -1,15 +1,14 @@
 # Time Dilation Lab
 
-An interactive, dependency-free special-relativity calculator. Pick a speed and a duration, and the page shows the Lorentz factor, the time elapsed on Earth versus on board the ship, the age gap between twins, length contraction and the distance covered — all illustrated with live clocks, a γ-vs-speed chart and an animated light clock.
+An interactive, dependency-free special-relativity calculator. Pick a speed and a duration, and the page shows the Lorentz factor, the time elapsed on Earth versus on board the ship, the age gap between twins, length contraction and the distance covered - all illustrated with live clocks, a γ-vs-speed chart and an animated light clock.
 
 ## Features
 
-- **Time dilation calculator** — enter speed as `% of c`, `km/s` or `km/h`, and a duration in seconds, minutes, hours, days, months (30 d) or Julian years. Choose whether the duration is measured on board or on Earth.
-- **Preset scenarios** — 80% of c, a cosmic-ray muon at 99.5% of c, six months on the ISS and one day for a GPS satellite.
-- **Live twin clocks** — play the trip and watch the traveling twin's clock run slower; see the accumulated age gap.
-- **Visual explanations** — animated light clock, γ vs speed chart with a marker for the current speed, muon-lifetime diagram, ISS and GPS orbit diagram.
-- **Journey planner** — travel to the Moon, Mars, Proxima Centauri, Sirius, the galactic centre or a custom distance in light-years, and compare Earth-frame and ship-frame trip times.
-- **Shareable state** — the current inputs are kept in the URL query string (`v`, `uv`, `t`, `ut`, `mode`), so copying the link restores the calculation. Section anchors (`#journey`, `#learn`, etc.) keep working.
+- **Time dilation calculator** - enter speed as `% of c`, `km/s` or `km/h`, and a duration in seconds, minutes, hours, days, months (30 d) or Julian years. Choose whether the duration is measured on board or on Earth.
+- **Preset scenarios** - 80% of c, a cosmic-ray muon at 99.5% of c, six months on the ISS and one day for a GPS satellite.
+- **Live twin clocks** - play the trip and watch the traveling twin's clock run slower; see the accumulated age gap.
+- **Visual explanations** - animated light clock, static γ vs speed chart and an ISS and GPS orbit diagram.
+- **Shareable state** - the current inputs are kept in the URL query string (`v`, `uv`, `t`, `ut`, `mode`), so copying the link restores the calculation. Section anchors (`#learn`, etc.) keep working.
 - **Light and dark themes** - a switch in the header toggles between a plain light theme and a dark theme. The choice is saved in `localStorage`; on first visit the site follows the system colour scheme.
 - **Accessible and respectful of motion** - labeled controls, `aria-live` results, keyboard support, an accessible theme switch and `prefers-reduced-motion` support.
 
@@ -33,10 +32,10 @@ The calculator uses full double precision, with the stable identity γ − 1 = �
 
 ## Files
 
-- `index.html` — page structure and copy
+- `index.html` - page structure and copy
 - `assets/styles.css` - light/dark theme tokens, layout and diagram styling
-- `assets/app.js` — calculations, URL state, animations and event wiring
+- `assets/app.js` - calculations, URL state, animations and event wiring
 
 ## Licence
 
-MIT — see `LICENSE`.
+MIT - see `LICENSE`.
