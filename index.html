@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Time Dilation Lab — Special Relativity Calculator</title>
+  <meta name="description" content="See Einstein's time dilation at work. Enter a speed and a duration to get the Lorentz factor, the time measured on Earth, length contraction and the age gap — with live clocks, charts and a journey planner.">
+  <meta name="theme-color" content="#050816">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Time Dilation Lab — Special Relativity Calculator">
+  <meta property="og:description" content="Enter a speed and a duration to see how much time slows down for a traveler, illustrated with live clocks, a light clock, a Lorentz-factor chart and a journey planner.">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/app.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Time Dilation Lab",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Web",
+    "description": "A special relativity calculator giving the Lorentz factor, the time lived on board and the time measured on Earth, the age difference, length contraction and a trip planner, with interactive visualisations.",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is the time dilation formula?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Δt = γ × Δt₀, with γ = 1 ÷ √(1 − v² ÷ c²). Δt₀ is the proper time measured by the traveling clock and Δt is the time measured by the observer at rest." }
+      },
+      {
+        "@type": "Question",
+        "name": "At what speed does time pass half as fast?",
+        "acceptedAnswer": { "@type": "Answer", "text": "At about 86.6% of the speed of light, roughly 259,600 km/s, where γ equals 2. One hour lived on board corresponds to two hours measured on Earth." }
+      },
+      {
+        "@type": "Question",
+        "name": "Do astronauts age more slowly?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes, by a tiny amount. Six months on the International Space Station save an astronaut about 5.1 milliseconds compared with someone on Earth from speed alone. Atomic clocks can measure this; nobody can feel it." }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the twin paradox?",
+        "acceptedAnswer": { "@type": "Answer", "text": "One twin travels at 80% of the speed of light and turns back after 10 years of their own time. The twin who stayed on Earth has aged about 16.7 years. The situation is not symmetric because the traveling twin accelerated and changed reference frame to turn around." }
+      },
+      {
+        "@type": "Question",
+        "name": "Does this calculator include gravitational time dilation?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. It computes special-relativistic time dilation from speed only. Gravity also slows clocks, which matters for GPS satellites, but that effect is outside this tool." }
+      }
+    ]
+  }
+  </script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#calculator">Skip to the calculator</a>
+  <canvas id="starfield" aria-hidden="true"></canvas>
+  <div class="page">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Time Dilation Lab, back to top">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <circle cx="16" cy="16" r="8" fill="none" stroke="currentColor" stroke-width="2"/>
+          <ellipse cx="16" cy="16" rx="14" ry="5.5" fill="none" stroke="currentColor" stroke-width="1.6" transform="rotate(-28 16 16)" opacity=".7"/>
+          <circle cx="16" cy="16" r="2.4" fill="currentColor"/>
+        </svg>
+        <span>Time Dilation <em>Lab</em></span>
+      </a>
+      <nav class="topnav" aria-label="Page sections">
+        <a href="#calculator">Calculator</a>
+        <a href="#visuals">Visuals</a>
+        <a href="#journey">Journey</a>
+        <a href="#learn">Learn</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <p class="eyebrow">Special relativity, made visible</p>
+        <h1 id="hero-title">Time dilation <span class="grad">calculator</span></h1>
+        <p class="lead">Pick a speed and a duration. Watch the traveler’s clock slow down, see how much younger they return, and find out how long the trip would take to the stars.</p>
+        <ul class="trust" aria-label="Highlights">
+          <li>Accurate even at walking speeds</li>
+          <li>Runs entirely in your browser</li>
+          <li>Nothing is sent anywhere</li>
+        </ul>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#calculator">Open the calculator</a>
+          <a class="btn btn-ghost" href="#visuals">See how it works</a>
+        </div>
+      </section>
+
+      <noscript>
+        <p class="noscript">This calculator needs JavaScript to run. All calculations happen locally in your browser.</p>
+      </noscript>
+
+      <section id="calculator" class="workbench card" aria-labelledby="calc-title">
+        <h2 id="calc-title" class="sr-only">Time dilation calculator</h2>
+        <div class="wb-grid">
+          <div class="wb-inputs">
+            <p class="kicker">The trip</p>
+            <div class="presets">
+              <span class="presets-label" id="presets-label">Try an example</span>
+              <div class="chip-row" role="group" aria-labelledby="presets-label">
+                <button type="button" class="chip" data-preset="trip" aria-pressed="false">80% of c</button>
+                <button type="button" class="chip" data-preset="muon" aria-pressed="false">Muon at 99.5% of c</button>
+                <button type="button" class="chip" data-preset="iss" aria-pressed="false">Six months on the ISS</button>
+                <button type="button" class="chip" data-preset="gps" aria-pressed="false">GPS satellite, one day</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="speed-input">Speed</label>
+              <div class="input-row">
+                <input id="speed-input" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="80" aria-describedby="speed-hint speed-error">
+                <select id="speed-unit" aria-label="Speed unit">
+                  <option value="c">% of c</option>
+                  <option value="kms">km/s</option>
+                  <option value="kmh">km/h</option>
+                </select>
+              </div>
+              <p class="hint" id="speed-hint">Relative to Earth. Nothing with mass can reach 100% of c.</p>
+              <p class="error" id="speed-error" role="alert" hidden></p>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="speed-slider">Drag to explore speeds</label>
+              <input id="speed-slider" type="range" min="0" max="99.999" step="0.001" value="80" aria-valuetext="80% of the speed of light">
+              <div class="range-ends" aria-hidden="true"><span>0% c</span><span>99.999% c</span></div>
+            </div>
+
+            <div class="field">
+              <span class="field-label" id="mode-label">Which duration do you know?</span>
+              <div class="segmented" role="radiogroup" aria-labelledby="mode-label">
+                <input type="radio" name="mode" id="mode-ship" value="ship" checked>
+                <label for="mode-ship">Lived on board</label>
+                <input type="radio" name="mode" id="mode-earth" value="earth">
+                <label for="mode-earth">Measured on Earth</label>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="time-input">Duration</label>
+              <div class="input-row">
+                <input id="time-input" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="10" aria-describedby="time-error">
+                <select id="time-unit" aria-label="Duration unit">
+                  <option value="s">seconds</option>
+                  <option value="min">minutes</option>
+                  <option value="h">hours</option>
+                  <option value="d">days</option>
+                  <option value="y" selected>years</option>
+                </select>
+              </div>
+              <p class="error" id="time-error" role="alert" hidden></p>
+            </div>
+          </div>
+
+          <div class="wb-results">
+            <div class="res-live" aria-live="polite">
+              <p class="res-label" id="result-label">Time measured on Earth</p>
+              <p class="res-value" id="result-value">—</p>
+              <p class="res-phrase" id="result-phrase">Enter a speed and a duration to see the result.</p>
+              <div class="figures">
+                <div class="figure">
+                  <span class="figure-label">Lorentz factor γ</span>
+                  <strong id="fig-gamma">—</strong>
+                </div>
+                <div class="figure">
+                  <span class="figure-label">Time difference</span>
+                  <strong id="fig-diff">—</strong>
+                </div>
+                <div class="figure">
+                  <span class="figure-label">One metre on board</span>
+                  <strong id="fig-length">—</strong>
+                  <span class="figure-note">seen from Earth</span>
+                </div>
+                <div class="figure">
+                  <span class="figure-label">Distance covered</span>
+                  <strong id="fig-distance">—</strong>
+                  <span class="figure-note">in the Earth frame</span>
+                </div>
+              </div>
+              <div class="bars" aria-hidden="true">
+                <div class="bar-row">
+                  <span class="bar-label">Earth</span>
+                  <div class="bar-track"><div class="bar-fill bar-earth" id="bar-earth"></div></div>
+                  <span class="bar-value" id="bar-earth-val">—</span>
+                </div>
+                <div class="bar-row">
+                  <span class="bar-label">On board</span>
+                  <div class="bar-track"><div class="bar-fill bar-ship" id="bar-ship"></div></div>
+                  <span class="bar-value" id="bar-ship-val">—</span>
+                </div>
+              </div>
+            </div>
+
+            <details class="calc-details" id="calc-details">
+              <summary>Calculation</summary>
+              <table class="calc-table">
+                <caption class="sr-only">Step-by-step calculation</caption>
+                <tbody id="calc-rows"></tbody>
+              </table>
+            </details>
+
+            <div class="res-actions">
+              <button type="button" class="btn btn-ghost btn-sm" id="share-btn">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></svg>
+                Copy link to this calculation
+              </button>
+              <button type="button" class="btn btn-ghost btn-sm" id="reset-btn">Reset</button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="visuals" class="visuals" aria-labelledby="visuals-title">
+        <div class="section-head">
+          <p class="eyebrow">See it happen</p>
+          <h2 id="visuals-title">Why speed slows time</h2>
+          <p>Two clocks on the same trip do not agree. The faster the ship, the wider the gap — and the geometry of a bouncing photon shows exactly why.</p>
+        </div>
+
+        <div class="two-col">
+          <article class="card" aria-labelledby="clocks-title">
+            <h3 id="clocks-title">Twin clocks</h3>
+            <p class="card-sub">The Earth clock ticks at 1×. The ship’s clock ticks at 1 ÷ γ.</p>
+            <div class="clock-grid">
+              <div class="clock-card clock-earth">
+                <svg class="clock-face" id="clock-earth" viewBox="0 0 120 120" role="img" aria-label="Clock in the Earth frame">
+                  <circle class="clock-rim" cx="60" cy="60" r="54"/>
+                  <g class="clock-ticks" id="ticks-earth"></g>
+                  <line class="clock-hand" id="hand-earth" x1="60" y1="60" x2="60" y2="25"/>
+                  <circle class="clock-pivot" cx="60" cy="60" r="4"/>
+                </svg>
+                <div class="clock-meta">
+                  <span class="clock-name">Earth frame</span>
+                  <strong id="clock-earth-val">—</strong>
+                  <span class="clock-sub">ticks at 1×</span>
+                </div>
+              </div>
+              <div class="clock-card clock-ship">
+                <svg class="clock-face" id="clock-ship" viewBox="0 0 120 120" role="img" aria-label="Clock on the traveling ship">
+                  <circle class="clock-rim" cx="60" cy="60" r="54"/>
+                  <g class="clock-ticks" id="ticks-ship"></g>
+                  <line class="clock-hand" id="hand-ship" x1="60" y1="60" x2="60" y2="25"/>
+                  <circle class="clock-pivot" cx="60" cy="60" r="4"/>
+                </svg>
+                <div class="clock-meta">
+                  <span class="clock-name">Ship frame</span>
+                  <strong id="clock-ship-val">—</strong>
+                  <span class="clock-sub">ticks at <span id="clock-ship-rate">—</span>×</span>
+                </div>
+              </div>
+            </div>
+            <div class="play-row">
+              <button type="button" class="btn btn-primary btn-sm" id="play-trip" disabled>Play the trip</button>
+              <div class="progress" aria-hidden="true"><div class="progress-fill" id="trip-progress"></div></div>
+            </div>
+            <p class="card-note" id="clocks-note">Each clock runs for the same journey, but at a different rate.</p>
+          </article>
+
+          <article class="card" aria-labelledby="chart-title">
+            <h3 id="chart-title">Lorentz factor γ against speed</h3>
+            <p class="card-sub">γ stays near 1 at everyday speeds, then climbs toward infinity as v approaches c.</p>
+            <div class="chart-wrap">
+              <svg id="gamma-chart" viewBox="0 0 560 300" role="img" aria-label="Chart of the Lorentz factor gamma against speed. Gamma stays close to 1 at ordinary speeds and rises steeply toward infinity as speed approaches the speed of light."></svg>
+            </div>
+            <p class="card-note">Reference dots mark 50% c, 80% c, 86.6% c (γ = 2) and 99.5% c (γ ≈ 10). One year on board equals two years on Earth when γ is 2.</p>
+          </article>
+        </div>
+
+        <article class="card photon-card" aria-labelledby="photon-title">
+          <div class="photon-copy">
+            <h3 id="photon-title">The light clock</h3>
+            <p>A photon bounces between two mirrors. Seen at rest, it travels straight up and down. Seen from the ground while the clock moves, it must follow a longer diagonal path — yet light always travels at c, so the moving clock must tick more slowly.</p>
+            <div class="formula-pills">
+              <span>At rest: path = 2L</span>
+              <span>In motion: path = γ × 2L</span>
+            </div>
+            <p class="card-note">Current speed: <strong id="photon-beta">—</strong> · γ = <strong id="photon-gamma">—</strong>. The moving diagram is scaled to fit.</p>
+          </div>
+          <div class="photon-panels">
+            <figure class="photon-panel">
+              <svg id="photon-rest" viewBox="0 0 560 260" role="img" aria-label="A light clock at rest: a photon bounces straight up and down between two horizontal mirrors.">
+                <line class="mirror" x1="238" y1="45" x2="322" y2="45"/>
+                <line class="mirror" x1="238" y1="215" x2="322" y2="215"/>
+                <line class="photon-trail" x1="280" y1="45" x2="280" y2="215"/>
+                <circle class="photon-halo" id="rest-halo" cx="280" cy="215" r="12"/>
+                <circle class="photon-dot" id="rest-photon" cx="280" cy="215" r="4.5"/>
+              </svg>
+              <figcaption>At rest</figcaption>
+            </figure>
+            <figure class="photon-panel">
+              <svg id="photon-moving" viewBox="0 0 560 260" role="img" aria-label="A light clock in motion: the photon follows a diagonal zigzag path between two moving mirrors.">
+                <path class="photon-trail" id="moving-trail" d=""/>
+                <g id="moving-clock">
+                  <line class="mirror" id="moving-mirror-top" x1="246" y1="45" x2="314" y2="45"/>
+                  <line class="mirror" id="moving-mirror-bottom" x1="246" y1="215" x2="314" y2="215"/>
+                  <circle class="photon-halo" id="moving-halo" cx="280" cy="215" r="12"/>
+                  <circle class="photon-dot" id="moving-photon" cx="280" cy="215" r="4.5"/>
+                </g>
+              </svg>
+              <figcaption>In motion <span id="photon-path-label">· path = γ × 2L</span></figcaption>
+            </figure>
+          </div>
+        </article>
+      </section>
+
+      <section id="journey" class="journey" aria-labelledby="journey-title">
+        <div class="section-head">
+          <p class="eyebrow">Take a trip</p>
+          <h2 id="journey-title">Where could you go?</h2>
+          <p>Your current speed decides how long the journey takes in each frame. The destination stays fixed; the two clocks do not.</p>
+        </div>
+        <article class="card journey-card">
+          <div class="journey-controls">
+            <div class="field">
+              <label class="field-label" for="destination">Destination</label>
+              <select id="destination">
+                <option value="moon">The Moon — 384,400 km</option>
+                <option value="mars">Mars (closest) — 54.6 million km</option>
+                <option value="proxima" selected>Proxima Centauri — 4.246 ly</option>
+                <option value="sirius">Sirius — 8.6 ly</option>
+                <option value="galactic">Galactic centre — 26,000 ly</option>
+                <option value="custom">Custom distance…</option>
+              </select>
+            </div>
+            <div class="field" id="custom-distance-field" hidden>
+              <label class="field-label" for="custom-distance">Distance in light-years</label>
+              <input id="custom-distance" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="10" aria-describedby="custom-distance-error">
+              <p class="error" id="custom-distance-error" role="alert" hidden></p>
+            </div>
+            <button type="button" class="btn btn-primary" id="fly-btn" disabled>Fly it</button>
+          </div>
+
+          <div class="journey-scene">
+            <svg id="journey-svg" viewBox="0 0 800 170" role="img" aria-label="A rocket flying from Earth to the selected destination.">
+              <g class="scene-stars" aria-hidden="true">
+                <circle cx="180" cy="42" r="1.6"/><circle cx="240" cy="118" r="1.2"/><circle cx="330" cy="58" r="1.4"/>
+                <circle cx="410" cy="36" r="1.1"/><circle cx="470" cy="128" r="1.6"/><circle cx="545" cy="62" r="1.3"/>
+                <circle cx="600" cy="112" r="1.1"/><circle cx="660" cy="48" r="1.5"/><circle cx="700" cy="132" r="1.2"/>
+                <circle cx="280" cy="78" r="1"/><circle cx="520" cy="26" r="1"/><circle cx="620" cy="148" r="1"/>
+              </g>
+              <path id="journey-path" class="journey-route" d="M 96 96 C 280 22, 520 22, 704 96"/>
+              <g class="earth-icon" transform="translate(64 96)">
+                <circle class="earth-glow" r="26"/>
+                <circle class="earth-ball" r="20"/>
+                <path class="earth-land" d="M -12 -8 q 7 -6 13 0 q 4 5 -3 7 q -8 2 -10 -7 Z M 2 7 q 8 -3 10 4 q -2 6 -9 3 q -4 -3 -1 -7 Z"/>
+              </g>
+              <g class="dest-icon" transform="translate(736 96)">
+                <circle class="dest-glow" r="22"/>
+                <path class="dest-spark" d="M 0 -14 L 3.5 -3.5 L 14 0 L 3.5 3.5 L 0 14 L -3.5 3.5 L -14 0 L -3.5 -3.5 Z"/>
+              </g>
+              <g id="rocket" transform="translate(96 96)">
+                <path class="rocket-flame" d="M -13 0 L -24 -5 L -19 0 L -24 5 Z"/>
+                <path class="rocket-body" d="M -13 -5 L 4 -5 L 14 0 L 4 5 L -13 5 L -8 0 Z"/>
+                <circle class="rocket-window" cx="2" cy="0" r="2.4"/>
+              </g>
+            </svg>
+            <div class="scene-labels" aria-hidden="true"><span>Earth</span><span id="dest-scene-label">Proxima Centauri</span></div>
+          </div>
+
+          <div class="journey-results">
+            <div class="jfigure"><span>Distance</span><strong id="journey-distance">—</strong></div>
+            <div class="jfigure"><span>Time on Earth</span><strong id="journey-earth">—</strong></div>
+            <div class="jfigure"><span>Time on board</span><strong id="journey-ship">—</strong></div>
+            <div class="jfigure"><span>Twin age gap</span><strong id="journey-gap">—</strong></div>
+          </div>
+          <p class="journey-summary" id="journey-summary">Set a speed above zero to plan a trip.</p>
+        </article>
+      </section>
+      <section id="learn" class="learn" aria-labelledby="learn-title">
+        <div class="section-head">
+          <p class="eyebrow">The physics</p>
+          <h2 id="learn-title">Why does time slow down with speed?</h2>
+          <p>The speed of light is the same for every observer. For that to stay true, a moving clock must tick more slowly when seen from a clock at rest. Einstein derived this in 1905 from two postulates: the laws of physics are the same in every inertial frame, and light travels at c in all of them.</p>
+        </div>
+
+        <article class="card article">
+          <div class="concepts">
+            <div class="concept">
+              <h3>The Lorentz factor</h3>
+              <p>γ = 1 ÷ √(1 − v² ÷ c²). It equals 1 at rest, 1.155 at half of c, 1.667 at 80% of c, 2 at 86.6% of c and about 10.01 at 99.5% of c.</p>
+            </div>
+            <div class="concept">
+              <h3>Time on Earth</h3>
+              <p>Δt = γ × Δt₀, where Δt₀ is the proper time lived on board. Ten years at 80% of the speed of light therefore match 16.67 years on Earth.</p>
+            </div>
+            <div class="concept">
+              <h3>Lengths</h3>
+              <p>A moving object looks shorter along its direction of motion, by the same factor γ. At 80% of c, a one-metre ruler measures only 60 cm from Earth.</p>
+            </div>
+          </div>
+
+          <div class="explain-grid">
+            <div class="explain-block">
+              <h3>A real experiment: muons</h3>
+              <figure class="diagram">
+                <svg viewBox="0 0 520 280" role="img" aria-label="Diagram of cosmic-ray muons crossing the atmosphere. Without relativity a muon decays after about 660 metres; at 99.5% of the speed of light its lifetime stretches and it reaches a ground detector.">
+                  <defs>
+                    <linearGradient id="sky-grad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="#0a1734"/>
+                      <stop offset="1" stop-color="#0e2b4a"/>
+                    </linearGradient>
+                    <linearGradient id="ground-grad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="#12263d"/>
+                      <stop offset="1" stop-color="#091522"/>
+                    </linearGradient>
+                  </defs>
+                  <rect x="0" y="0" width="520" height="280" rx="14" fill="url(#sky-grad)"/>
+                  <g class="alt-lines">
+                    <line x1="0" y1="52" x2="520" y2="52"/>
+                    <line x1="0" y1="112" x2="520" y2="112"/>
+                    <line x1="0" y1="180" x2="520" y2="180"/>
+                  </g>
+                  <g class="alt-labels">
+                    <text x="14" y="45">15 km</text>
+                    <text x="14" y="105">10 km</text>
+                    <text x="14" y="173">5 km</text>
+                  </g>
+                  <path d="M0 235 L70 214 L120 228 L180 205 L250 226 L320 202 L390 222 L450 208 L520 226 L520 280 L0 280 Z" fill="url(#ground-grad)"/>
+                  <line class="cosmic-ray" x1="118" y1="8" x2="152" y2="48"/>
+                  <text class="diagram-label" x="160" y="24">cosmic ray</text>
+                  <path class="muon-decay" d="M152 50 C 168 62, 174 76, 182 90"/>
+                  <g class="decay-x" aria-hidden="true">
+                    <line x1="177" y1="85" x2="188" y2="96"/>
+                    <line x1="188" y1="85" x2="177" y2="96"/>
+                  </g>
+                  <text class="diagram-label warn" x="196" y="92">decays after ~660 m</text>
+                  <path class="muon-survive" d="M156 50 C 220 92, 236 154, 296 232"/>
+                  <circle class="muon-glow" cx="296" cy="232" r="13"/>
+                  <circle class="muon-dot" cx="296" cy="232" r="4"/>
+                  <text class="diagram-label ok" x="310" y="168">γ ≈ 10 stretches the</text>
+                  <text class="diagram-label ok" x="310" y="184">lifetime to ~22 µs</text>
+                  <rect class="detector" x="264" y="232" width="66" height="20" rx="5"/>
+                  <text class="detector-label" x="297" y="246" text-anchor="middle">detector</text>
+                  <text class="diagram-note" x="506" y="270" text-anchor="end">not to scale</text>
+                </svg>
+                <figcaption>Muons created about 15 km up live only 2.2 µs in their own frame. Relativity lets them survive the trip to the ground.</figcaption>
+              </figure>
+              <p>Cosmic rays create muons high in the atmosphere. A muon lives just 2.2 microseconds — barely enough to cover 660 metres even near light speed. At 99.5% of c, γ is about 10, so the lifetime measured from the ground stretches to roughly 22 µs and the particle reaches the surface, where detectors see it.</p>
+            </div>
+
+            <div class="explain-block">
+              <h3>In orbit: the ISS and GPS</h3>
+              <figure class="diagram">
+                <svg viewBox="0 0 520 280" role="img" aria-label="Schematic of Earth with the ISS in low orbit and a GPS satellite in high orbit, labelled with their speeds and clock corrections.">
+                  <defs>
+                    <radialGradient id="earth-grad" cx="35%" cy="30%" r="75%">
+                      <stop offset="0" stop-color="#38e8ff"/>
+                      <stop offset="55%" stop-color="#1b78c9"/>
+                      <stop offset="1" stop-color="#0b2c63"/>
+                    </radialGradient>
+                    <radialGradient id="earth-glow-grad" cx="50%" cy="50%" r="50%">
+                      <stop offset="0" stop-color="#38e8ff" stop-opacity=".28"/>
+                      <stop offset="1" stop-color="#38e8ff" stop-opacity="0"/>
+                    </radialGradient>
+                  </defs>
+                  <circle cx="130" cy="232" r="150" fill="url(#earth-glow-grad)"/>
+                  <circle class="orbit" cx="130" cy="232" r="105"/>
+                  <circle class="orbit orbit-high" cx="130" cy="232" r="190"/>
+                  <g class="earth" clip-path="url(#earth-clip)">
+                    <circle cx="130" cy="232" r="62" fill="url(#earth-grad)"/>
+                    <path d="M 92 196 q 20 -16 38 0 q 12 14 -6 20 q -24 8 -32 -20 Z" fill="#8ef0d0" opacity=".55"/>
+                    <path d="M 140 242 q 26 -8 32 12 q -4 20 -26 12 q -14 -12 -6 -24 Z" fill="#8ef0d0" opacity=".45"/>
+                  </g>
+                  <clipPath id="earth-clip"><circle cx="130" cy="232" r="62"/></clipPath>
+                  <circle class="sat-dot iss-dot" cx="190" cy="146" r="4.5"/>
+                  <line class="sat-line" x1="194" y1="144" x2="238" y2="118"/>
+                  <text class="diagram-label" x="244" y="112">ISS · 7.66 km/s</text>
+                  <text class="diagram-sub" x="244" y="127">≈ 5.1 ms younger in 6 months</text>
+                  <circle class="sat-dot gps-dot" cx="210" cy="60" r="4.5"/>
+                  <line class="sat-line" x1="214" y1="58" x2="250" y2="45"/>
+                  <text class="diagram-label" x="256" y="39">GPS · 3.87 km/s</text>
+                  <text class="diagram-sub" x="256" y="54">speed alone: −7.2 µs/day</text>
+                  <text class="diagram-sub" x="256" y="69">weaker gravity: +45.9 µs/day</text>
+                  <text class="diagram-note" x="506" y="270" text-anchor="end">schematic, not to scale</text>
+                </svg>
+                <figcaption>Clocks in orbit lose time to their speed and gain time from weaker gravity. GPS applies both corrections.</figcaption>
+              </figure>
+              <p>Six months (about 182.5 days) on the ISS at 7.66 km/s leave an astronaut roughly 5.1 ms younger than someone on Earth from speed alone. GPS satellites move at 3.87 km/s and lose about 7.2 µs per day to time dilation; at their altitude, weaker gravity makes their clocks gain about 45.9 µs per day. Engineers combine both effects — this calculator covers the speed part only.</p>
+            </div>
+          </div>
+
+          <div class="twin-callout">
+            <h3>The twin paradox</h3>
+            <p>One twin leaves at 80% of c and turns around after 10 years of their own time. The twin on Earth has aged 16.7 years. The result is not symmetric: only the traveling twin accelerated to turn around, which is what breaks the symmetry between the two frames.</p>
+          </div>
+        </article>
+      </section>
+
+      <section class="faq" aria-labelledby="faq-title">
+        <div class="section-head">
+          <p class="eyebrow">Good questions</p>
+          <h2 id="faq-title">Frequently asked questions</h2>
+        </div>
+        <div class="faq-list">
+          <details>
+            <summary>What is the time dilation formula?</summary>
+            <p>Δt = γ × Δt₀, with γ = 1 ÷ √(1 − v² ÷ c²). Δt₀ is the proper time measured by the traveling clock and Δt is the time measured by the observer at rest.</p>
+          </details>
+          <details>
+            <summary>At what speed does time pass half as fast?</summary>
+            <p>At about 86.6% of the speed of light, roughly 259,600 km/s, where γ equals 2. One hour lived on board then corresponds to two hours measured on Earth.</p>
+          </details>
+          <details>
+            <summary>Do astronauts age more slowly?</summary>
+            <p>Yes, by a tiny amount. Six months on the ISS save an astronaut about 5.1 milliseconds compared with someone on Earth from speed alone. Atomic clocks can measure this; nobody can feel it.</p>
+          </details>
+          <details>
+            <summary>What is the twin paradox?</summary>
+            <p>One twin travels at 80% of c and returns after 10 years of their own time. The twin who stayed on Earth has aged about 16.7 years. It is not symmetric because the traveler accelerated and changed reference frame to turn around.</p>
+          </details>
+          <details>
+            <summary>Is gravitational time dilation included?</summary>
+            <p>No. This tool calculates special-relativistic time dilation from speed only. Gravity also affects clocks — noticeably for GPS satellites — but that requires general relativity and is outside this calculator.</p>
+          </details>
+          <details>
+            <summary>Why can’t the speed reach 100% of c?</summary>
+            <p>As v approaches c, γ approaches infinity, so a massive object would need infinite energy to reach light speed. Only massless particles such as photons travel at exactly c.</p>
+          </details>
+        </div>
+      </section>
+
+      <section class="sources" aria-labelledby="sources-title">
+        <div class="section-head">
+          <p class="eyebrow">Method</p>
+          <h2 id="sources-title">Formulas, constants and sources</h2>
+        </div>
+        <div class="card sources-card">
+          <ul>
+            <li><strong>Lorentz factor:</strong> γ = 1 ÷ √(1 − β²), with β = v ÷ c.</li>
+            <li><strong>Time dilation:</strong> Δt = γ × Δt₀. The proper time Δt₀ is measured by the traveler; Δt is measured on Earth.</li>
+            <li><strong>Length contraction:</strong> L = L₀ ÷ γ, along the direction of motion.</li>
+            <li><strong>Constants:</strong> c = 299,792,458 m/s exactly (SI, BIPM); a Julian year is 365.25 days = 31,557,600 s; one light-year is c × one Julian year.</li>
+            <li><strong>Precision:</strong> intermediate calculations use full double precision. The low-speed case uses the stable form γ − 1 = β² ÷ (√(1 − β²) × (1 + √(1 − β²))) to avoid rounding errors at everyday speeds. Displayed values are rounded.</li>
+            <li><strong>Scope:</strong> special relativity only. Gravitational time dilation, acceleration and cosmological effects are not modelled.</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Time Dilation Lab — a static, dependency-free page about special relativity.</p>
+      <p class="footer-note">All calculations run locally in your browser. No trackers, no accounts, no data collection.</p>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+</body>
+</html>
