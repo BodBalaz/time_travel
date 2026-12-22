@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Time Dilation Lab — Special Relativity Calculator</title>
-  <meta name="description" content="See Einstein's time dilation at work. Enter a speed and a duration to get the Lorentz factor, the time measured on Earth, length contraction and the age gap — with live clocks, charts and a journey planner.">
+  <title>Time Dilation Lab - Special Relativity Calculator</title>
+  <meta name="description" content="See Einstein's time dilation at work. Enter a speed and a duration to get the Lorentz factor, the time measured on Earth, length contraction and the age gap - with live clocks, charts and a journey planner.">
   <meta name="theme-color" content="#050816">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Time Dilation Lab — Special Relativity Calculator">
+  <meta property="og:title" content="Time Dilation Lab - Special Relativity Calculator">
   <meta property="og:description" content="Enter a speed and a duration to see how much time slows down for a traveler, illustrated with live clocks, a light clock, a Lorentz-factor chart and a journey planner.">
   <link rel="stylesheet" href="assets/styles.css">
   <script src="assets/app.js" defer></script>
@@ -162,25 +162,25 @@
           <div class="wb-results">
             <div class="res-live" aria-live="polite">
               <p class="res-label" id="result-label">Time measured on Earth</p>
-              <p class="res-value" id="result-value">—</p>
+              <p class="res-value" id="result-value">-</p>
               <p class="res-phrase" id="result-phrase">Enter a speed and a duration to see the result.</p>
               <div class="figures">
                 <div class="figure">
                   <span class="figure-label">Lorentz factor γ</span>
-                  <strong id="fig-gamma">—</strong>
+                  <strong id="fig-gamma">-</strong>
                 </div>
                 <div class="figure">
                   <span class="figure-label">Time difference</span>
-                  <strong id="fig-diff">—</strong>
+                  <strong id="fig-diff">-</strong>
                 </div>
                 <div class="figure">
                   <span class="figure-label">One metre on board</span>
-                  <strong id="fig-length">—</strong>
+                  <strong id="fig-length">-</strong>
                   <span class="figure-note">seen from Earth</span>
                 </div>
                 <div class="figure">
                   <span class="figure-label">Distance covered</span>
-                  <strong id="fig-distance">—</strong>
+                  <strong id="fig-distance">-</strong>
                   <span class="figure-note">in the Earth frame</span>
                 </div>
               </div>
@@ -188,12 +188,12 @@
                 <div class="bar-row">
                   <span class="bar-label">Earth</span>
                   <div class="bar-track"><div class="bar-fill bar-earth" id="bar-earth"></div></div>
-                  <span class="bar-value" id="bar-earth-val">—</span>
+                  <span class="bar-value" id="bar-earth-val">-</span>
                 </div>
                 <div class="bar-row">
                   <span class="bar-label">On board</span>
                   <div class="bar-track"><div class="bar-fill bar-ship" id="bar-ship"></div></div>
-                  <span class="bar-value" id="bar-ship-val">—</span>
+                  <span class="bar-value" id="bar-ship-val">-</span>
                 </div>
               </div>
             </div>
@@ -220,7 +220,7 @@
         <div class="section-head">
           <p class="eyebrow">See it happen</p>
           <h2 id="visuals-title">Why speed slows time</h2>
-          <p>Two clocks on the same trip do not agree. The faster the ship, the wider the gap — and the geometry of a bouncing photon shows exactly why.</p>
+          <p>Two clocks on the same trip do not agree. The faster the ship, the wider the gap - and the geometry of a bouncing photon shows exactly why.</p>
         </div>
 
         <div class="two-col">
@@ -237,7 +237,7 @@
                 </svg>
                 <div class="clock-meta">
                   <span class="clock-name">Earth frame</span>
-                  <strong id="clock-earth-val">—</strong>
+                  <strong id="clock-earth-val">-</strong>
                   <span class="clock-sub">ticks at 1×</span>
                 </div>
               </div>
@@ -250,8 +250,8 @@
                 </svg>
                 <div class="clock-meta">
                   <span class="clock-name">Ship frame</span>
-                  <strong id="clock-ship-val">—</strong>
-                  <span class="clock-sub">ticks at <span id="clock-ship-rate">—</span>×</span>
+                  <strong id="clock-ship-val">-</strong>
+                  <span class="clock-sub">ticks at <span id="clock-ship-rate">-</span>×</span>
                 </div>
               </div>
             </div>
@@ -275,12 +275,12 @@
         <article class="card photon-card" aria-labelledby="photon-title">
           <div class="photon-copy">
             <h3 id="photon-title">The light clock</h3>
-            <p>A photon bounces between two mirrors. Seen at rest, it travels straight up and down. Seen from the ground while the clock moves, it must follow a longer diagonal path — yet light always travels at c, so the moving clock must tick more slowly.</p>
+            <p>A photon bounces between two mirrors. Seen at rest, it travels straight up and down. Seen from the ground while the clock moves, it must follow a longer diagonal path - yet light always travels at c, so the moving clock must tick more slowly.</p>
             <div class="formula-pills">
               <span>At rest: path = 2L</span>
               <span>In motion: path = γ × 2L</span>
             </div>
-            <p class="card-note">Current speed: <strong id="photon-beta">—</strong> · γ = <strong id="photon-gamma">—</strong>. The moving diagram is scaled to fit.</p>
+            <p class="card-note">Current speed: <strong id="photon-beta">-</strong> · γ = <strong id="photon-gamma">-</strong>. The moving diagram is scaled to fit.</p>
           </div>
           <div class="photon-panels">
             <figure class="photon-panel">
@@ -320,11 +320,11 @@
             <div class="field">
               <label class="field-label" for="destination">Destination</label>
               <select id="destination">
-                <option value="moon">The Moon — 384,400 km</option>
-                <option value="mars">Mars (closest) — 54.6 million km</option>
-                <option value="proxima" selected>Proxima Centauri — 4.246 ly</option>
-                <option value="sirius">Sirius — 8.6 ly</option>
-                <option value="galactic">Galactic centre — 26,000 ly</option>
+                <option value="moon">The Moon - 384,400 km</option>
+                <option value="mars">Mars (closest) - 54.6 million km</option>
+                <option value="proxima" selected>Proxima Centauri - 4.246 ly</option>
+                <option value="sirius">Sirius - 8.6 ly</option>
+                <option value="galactic">Galactic centre - 26,000 ly</option>
                 <option value="custom">Custom distance…</option>
               </select>
             </div>
@@ -364,10 +364,10 @@
           </div>
 
           <div class="journey-results">
-            <div class="jfigure"><span>Distance</span><strong id="journey-distance">—</strong></div>
-            <div class="jfigure"><span>Time on Earth</span><strong id="journey-earth">—</strong></div>
-            <div class="jfigure"><span>Time on board</span><strong id="journey-ship">—</strong></div>
-            <div class="jfigure"><span>Twin age gap</span><strong id="journey-gap">—</strong></div>
+            <div class="jfigure"><span>Distance</span><strong id="journey-distance">-</strong></div>
+            <div class="jfigure"><span>Time on Earth</span><strong id="journey-earth">-</strong></div>
+            <div class="jfigure"><span>Time on board</span><strong id="journey-ship">-</strong></div>
+            <div class="jfigure"><span>Twin age gap</span><strong id="journey-gap">-</strong></div>
           </div>
           <p class="journey-summary" id="journey-summary">Set a speed above zero to plan a trip.</p>
         </article>
@@ -441,7 +441,7 @@
                 </svg>
                 <figcaption>Muons created about 15 km up live only 2.2 µs in their own frame. Relativity lets them survive the trip to the ground.</figcaption>
               </figure>
-              <p>Cosmic rays create muons high in the atmosphere. A muon lives just 2.2 microseconds — barely enough to cover 660 metres even near light speed. At 99.5% of c, γ is about 10, so the lifetime measured from the ground stretches to roughly 22 µs and the particle reaches the surface, where detectors see it.</p>
+              <p>Cosmic rays create muons high in the atmosphere. A muon lives just 2.2 microseconds - barely enough to cover 660 metres even near light speed. At 99.5% of c, γ is about 10, so the lifetime measured from the ground stretches to roughly 22 µs and the particle reaches the surface, where detectors see it.</p>
             </div>
 
             <div class="explain-block">
@@ -481,7 +481,7 @@
                 </svg>
                 <figcaption>Clocks in orbit lose time to their speed and gain time from weaker gravity. GPS applies both corrections.</figcaption>
               </figure>
-              <p>Six months (about 182.5 days) on the ISS at 7.66 km/s leave an astronaut roughly 5.1 ms younger than someone on Earth from speed alone. GPS satellites move at 3.87 km/s and lose about 7.2 µs per day to time dilation; at their altitude, weaker gravity makes their clocks gain about 45.9 µs per day. Engineers combine both effects — this calculator covers the speed part only.</p>
+              <p>Six months (about 182.5 days) on the ISS at 7.66 km/s leave an astronaut roughly 5.1 ms younger than someone on Earth from speed alone. GPS satellites move at 3.87 km/s and lose about 7.2 µs per day to time dilation; at their altitude, weaker gravity makes their clocks gain about 45.9 µs per day. Engineers combine both effects - this calculator covers the speed part only.</p>
             </div>
           </div>
 
@@ -516,7 +516,7 @@
           </details>
           <details>
             <summary>Is gravitational time dilation included?</summary>
-            <p>No. This tool calculates special-relativistic time dilation from speed only. Gravity also affects clocks — noticeably for GPS satellites — but that requires general relativity and is outside this calculator.</p>
+            <p>No. This tool calculates special-relativistic time dilation from speed only. Gravity also affects clocks - noticeably for GPS satellites - but that requires general relativity and is outside this calculator.</p>
           </details>
           <details>
             <summary>Why can’t the speed reach 100% of c?</summary>
@@ -542,11 +542,6 @@
         </div>
       </section>
     </main>
-
-    <footer class="footer">
-      <p>Time Dilation Lab — a static, dependency-free page about special relativity.</p>
-      <p class="footer-note">All calculations run locally in your browser. No trackers, no accounts, no data collection.</p>
-    </footer>
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
   </div>
